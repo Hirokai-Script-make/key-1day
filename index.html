@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nhận Key Miễn Phí</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#f0f2f5;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:20px}
+
+.card{background:#fff;border-radius:20px;overflow:hidden;width:100%;max-width:420px;box-shadow:0 8px 32px rgba(0,0,0,.12)}
+
+.card-header{background:linear-gradient(135deg,#27ae60,#2ecc71);padding:36px 24px 32px;text-align:center;color:#fff}
+.card-header .icon{font-size:36px;margin-bottom:10px;display:block}
+.card-header h1{font-size:22px;font-weight:700;margin-bottom:6px}
+.card-header p{font-size:14px;opacity:.88;line-height:1.5}
+
+/* ── SCREEN 1: Gift Box ── */
+#screen1{padding:40px 24px 48px;text-align:center;display:block}
+.gift-wrap{display:inline-block;cursor:pointer;user-select:none;position:relative}
+.gift-wrap:active{transform:scale(0.95)}
+
+.gift-box{width:140px;height:140px;margin:0 auto 24px;position:relative;animation:float 2.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* Box body */
+.box-bottom{width:140px;height:90px;background:linear-gradient(135deg,#5b4fcf,#7b6ff0);border-radius:0 0 14px 14px;position:absolute;bottom:0}
+/* Box lid */
+.box-top{width:140px;height:46px;background:linear-gradient(135deg,#ff6b6b,#ffa94d);border-radius:14px 14px 0 0;position:absolute;top:4px;left:0;transition:transform .4s ease}
+/* Ribbon vertical */
+.ribbon-v{width:18px;height:140px;background:rgba(255,255,255,.35);position:absolute;left:50%;top:4px;transform:translateX(-50%);z-index:2}
+/* Ribbon horizontal on lid */
+.ribbon-h{width:140px;height:18px;background:rgba(255,255,255,.35);position:absolute;top:18px;left:0;z-index:2}
+/* Bow */
+.bow{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:3px;align-items:center}
+.bow-left,.bow-right{width:26px;height:20px;background:#e74c3c;border-radius:50% 0 50% 0;animation:bowPulse 1.5s ease-in-out infinite alternate}
+.bow-right{border-radius:0 50% 0 50%}
+.bow-center{width:14px;height:14px;background:#c0392b;border-radius:50%;z-index:6}
+@keyframes bowPulse{from{transform:scale(1)}to{transform:scale(1.1)}}
+
+/* Shine effect */
+.gift-wrap::after{content:'✨';position:absolute;top:-10px;right:-10px;font-size:20px;animation:shine 1.8s ease-in-out infinite}
+@keyframes shine{0%,100%{opacity:0;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+
+.screen1-text h2{font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:6px}
+.screen1-text p{font-size:13px;color:#888}
+
+/* Open animation */
+.gift-wrap.opening .box-top{transform:translateY(-30px) rotate(-15deg);opacity:0}
+.gift-wrap.opening .gift-box{animation:popOpen .5s ease forwards}
+@keyframes popOpen{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* Particles */
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:100}
+.particle{position:absolute;width:10px;height:10px;border-radius:50%;animation:fall 1s ease-out forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(300px) scale(.3)}}
+
+/* ── SCREEN 2: Key ── */
+#screen2{padding:28px 24px 32px;display:none}
+.success-icon{width:60px;height:60px;background:#eafaf1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px;animation:popIn .5s ease}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+
+#screen2 h2{text-align:center;font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:18px}
+
+.key-box{background:#f4f5f7;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.key-label{font-size:11px;font-weight:700;color:#999;letter-spacing:1px;margin-bottom:8px}
+.key-row{display:flex;align-items:center;gap:8px}
+.key-row input{flex:1;border:none;background:transparent;font-size:13px;font-family:'Courier New',monospace;color:#1a1a1a;outline:none;word-break:break-all}
+.copy-icon{background:none;border:none;font-size:20px;cursor:pointer;color:#aaa;transition:color .2s}
+.copy-icon:hover{color:#27ae60}
+
+.btn-row{display:flex;gap:10px;margin-bottom:18px}
+.btn{flex:1;padding:13px 8px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;border:none;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn-outline{background:#fff;color:#27ae60;border:2px solid #27ae60}
+.btn-outline:hover{background:#eafaf1}
+.btn-solid{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;box-shadow:0 4px 14px rgba(39,174,96,.3)}
+.btn-solid:hover{opacity:.9}
+
+.info-box{background:#f8f9fa;border-radius:12px;padding:14px 16px;font-size:13px;color:#555;line-height:2}
+.info-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.info-row strong{color:#1a1a1a}
+.info-notice{color:#27ae60;font-weight:600}
+.expire-bar{margin-top:10px}
+.expire-label{font-size:12px;color:#aaa;margin-bottom:4px}
+.bar-bg{background:#e2e6ea;border-radius:20px;height:6px;overflow:hidden}
+.bar-fill{background:linear-gradient(90deg,#27ae60,#2ecc71);height:6px;border-radius:20px;transition:width 1s linear}
+
+/* Toast */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a2e;color:#fff;padding:11px 22px;border-radius:30px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;white-space:nowrap;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-header">
+    <span class="icon">🔑</span>
+    <h1>Nhận Key Miễn Phí</h1>
+    <p>Nhận key của bạn một cách nhanh chóng và dễ dàng</p>
+  </div>
+
+  <!-- Screen 1: Gift box -->
+  <div id="screen1">
+    <div class="gift-wrap" id="giftWrap" onclick="openGift()">
+      <div class="gift-box">
+        <div class="box-bottom"></div>
+        <div class="box-top">
+          <div class="ribbon-h"></div>
+        </div>
+        <div class="ribbon-v"></div>
+        <div class="bow">
+          <div class="bow-left"></div>
+          <div class="bow-center"></div>
+          <div class="bow-right"></div>
+        </div>
+      </div>
+    </div>
+    <div class="screen1-text">
+      <h2>Bấm vào hộp quà để nhận Key!</h2>
+      <p>Key miễn phí đang chờ bạn</p>
+    </div>
+  </div>
+
+  <!-- Screen 2: Key display -->
+  <div id="screen2">
+    <div class="success-icon">✅</div>
+    <h2>Key Của Bạn</h2>
+
+    <div class="key-box">
+      <div class="key-label">KEY</div>
+      <div class="key-row">
+        <input type="text" id="keyDisplay" readonly/>
+        <button class="copy-icon" onclick="copyKey()" title="Sao chép key">📋</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="copyKey()">📋 Sao Chép Key</button>
+      <button class="btn btn-solid" onclick="copyLinkKey()">🔗 Sao Chép Link Key</button>
+    </div>
+
+    <div class="info-box">
+      <div class="info-row">
+        <span>ℹ️ Địa chỉ IP của bạn</span>
+        <strong id="ipDisplay">...</strong>
+      </div>
+      <div class="info-row">
+        <span>ℹ️ Link Key tồn tại trong 24 giờ</span>
+      </div>
+      <div class="info-row">
+        <span>ℹ️ Thông báo:</span>
+        <span class="info-notice">Done ✓</span>
+      </div>
+      <div class="expire-bar">
+        <div class="expire-label" id="expireLabel">Còn lại: đang tính...</div>
+        <div class="bar-bg"><div class="bar-fill" id="barFill" style="width:100%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="particles" id="particles"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Device fingerprint (stable per browser/device) ──
+function getDeviceId() {
+  const nav = navigator;
+  const raw = [
+    nav.userAgent, nav.language, nav.hardwareConcurrency,
+    screen.width, screen.height, screen.colorDepth,
+    Intl.DateTimeFormat().resolvedOptions().timeZone
+  ].join('|');
+  let hash = 0;
+  for (let i = 0; i < raw.length; i++) {
+    hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash).toString(36);
+}
+
+// ── Key generation from device id ──
+function generateKeyFromSeed(seed, date) {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let str = seed + date;
+  let hash = 5381;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) + hash) ^ str.charCodeAt(i);
+    hash >>>= 0;
+  }
+  let part1 = '', part2 = '', part3 = '';
+  let h = hash;
+  for (let i = 0; i < 6; i++) { part1 += chars[h % chars.length]; h = Math.floor(h / chars.length) + 7; }
+  h = hash * 31 + 17;
+  for (let i = 0; i < 4; i++) { part2 += chars[h % chars.length]; h = Math.floor(h / chars.length) + 3; }
+  h = hash * 53 + 29;
+  for (let i = 0; i < 8; i++) { part3 += chars[h % chars.length]; h = Math.floor(h / chars.length) + 11; }
+  return `${part1}-${part2}-${part3}`;
+}
+
+// ── Storage keys ──
+const STORE_KEY = 'ppkey_data';
+
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+}
+
+function loadOrCreateKey() {
+  const deviceId = getDeviceId();
+  const today = getTodayStr();
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(STORE_KEY)); } catch(e){}
+
+  if (stored && stored.date === today && stored.deviceId === deviceId) {
+    return stored;
+  }
+  // New key for today
+  const key = generateKeyFromSeed(deviceId, today);
+  const now = Date.now();
+  const expiry = now + 24*60*60*1000;
+  const data = { key, date: today, deviceId, createdAt: now, expiry };
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(e){}
+  return data;
+}
+
+// ── IP fetch ──
+async function fetchIP() {
+  try {
+    const r = await fetch('https://api.ipify.org?format=json');
+    const d = await r.json();
+    document.getElementById('ipDisplay').textContent = d.ip;
+  } catch {
+    document.getElementById('ipDisplay').textContent = 'N/A';
+  }
+}
+
+// ── Countdown bar ──
+let keyData = null;
+function updateBar() {
+  if (!keyData) return;
+  const now = Date.now();
+  const total = 24*60*60*1000;
+  const remaining = Math.max(0, keyData.expiry - now);
+  const pct = (remaining / total) * 100;
+  document.getElementById('barFill').style.width = pct + '%';
+  const h = Math.floor(remaining / 3600000);
+  const m = Math.floor((remaining % 3600000) / 60000);
+  document.getElementById('expireLabel').textContent = `Còn lại: ${h} giờ ${m} phút`;
+  if (remaining === 0) {
+    keyData = loadOrCreateKey();
+    document.getElementById('keyDisplay').value = keyData.key;
+  }
+}
+
+// ── Confetti ──
+function spawnParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['#27ae60','#2ecc71','#f1c40f','#e74c3c','#3498db','#9b59b6','#ff6b6b'];
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `
+        left:${Math.random()*100}%;
+        top:${20 + Math.random()*30}%;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        width:${6+Math.random()*10}px;
+        height:${6+Math.random()*10}px;
+        border-radius:${Math.random()>0.5?'50%':'3px'};
+        animation-duration:${0.8+Math.random()*0.8}s;
+        animation-delay:${Math.random()*0.3}s;
+      `;
+      container.appendChild(p);
+      setTimeout(() => p.remove(), 1500);
+    }, i * 20);
+  }
+}
+
+// ── Open gift ──
+function openGift() {
+  const wrap = document.getElementById('giftWrap');
+  if (wrap.classList.contains('opening')) return;
+  wrap.classList.add('opening');
+  spawnParticles();
+  setTimeout(() => {
+    document.getElementById('screen1').style.display = 'none';
+    const s2 = document.getElementById('screen2');
+    s2.style.display = 'block';
+    keyData = loadOrCreateKey();
+    document.getElementById('keyDisplay').value = keyData.key;
+    fetchIP();
+    updateBar();
+    setInterval(updateBar, 60000);
+  }, 700);
+}
+
+// ── Toast ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function copyKey() {
+  const val = document.getElementById('keyDisplay').value;
+  navigator.clipboard ? navigator.clipboard.writeText(val).then(()=>showToast('✅ Đã sao chép Key!'))
+    : fallbackCopy(val, '✅ Đã sao chép Key!');
+}
+
+function copyLinkKey() {
+  if (!keyData) return;
+  const link = `https://vuotnhanh.com/${keyData.key.split('-')[0]}`;
+  navigator.clipboard ? navigator.clipboard.writeText(link).then(()=>showToast('✅ Đã sao chép Link Key!'))
+    : fallbackCopy(link, '✅ Đã sao chép Link Key!');
+}
+
+function fallbackCopy(text, msg) {
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  document.execCommand('copy'); document.body.removeChild(ta);
+  showToast(msg);
+}
+
+// Auto-restore if key exists today
+window.addEventListener('DOMContentLoaded', () => {
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(STORE_KEY)); } catch(e){}
+  const today = getTodayStr();
+  const deviceId = getDeviceId();
+  if (stored && stored.date === today && stored.deviceId === deviceId && Date.now() < stored.expiry) {
+    // Already has key today, skip gift box
+    document.getElementById('screen1').style.display = 'none';
+    const s2 = document.getElementById('screen2');
+    s2.style.display = 'block';
+    keyData = stored;
+    document.getElementById('keyDisplay').value = keyData.key;
+    fetchIP();
+    updateBar();
+    setInterval(updateBar, 60000);
+  }
+});
+</script>
+</body>
+</html>
